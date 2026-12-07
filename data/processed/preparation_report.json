@@ -1,0 +1,49 @@
+{
+  "source": "Our World in Data energy dataset",
+  "source_url": "https://ourworldindata.org/energy",
+  "download_url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv",
+  "codebook": "data/reference/owid-energy-codebook.csv",
+  "regions": "UN M.49, via the ISO-3166 regional codes table in data/reference/unsd-m49.csv",
+  "coastlines": "Natural Earth 1:110m admin-0 countries (public domain)",
+  "centroids": "Natural Earth 1:50m geographic centers, for states with no 1:110m polygon",
+  "raw_sha256": "266f2e2baad7975351bc9bb4aa061d22b1da9fe4c47d51d2ac6071e01e171f76",
+  "window": [
+    1990,
+    2024
+  ],
+  "raw_rows": 23377,
+  "raw_entities": 314,
+  "rows_without_iso": 6112,
+  "rows_outside_window": 9659,
+  "missing_consumption_cells_inside_mix": 0,
+  "mix_rows_shares_not_near_100": 0,
+  "energy_per_capita_filled": 0,
+  "rows_missing_region": 69,
+  "countries_with_no_energy": 1,
+  "primary_twh_2022": 168107.2,
+  "mix_primary_twh_2022": 163035.3,
+  "mix_share_of_summed_primary_2022": 97.0,
+  "country_rows": 7502,
+  "countries": 217,
+  "mix_countries": 79,
+  "year_min": 1990,
+  "year_max": 2024,
+  "gdp_year_max": 2022,
+  "mix_countries_without_polygon": [
+    "HKG",
+    "SGP"
+  ],
+  "polygon_countries": 176,
+  "rules": [
+    "Keep rows with an ISO 3166-1 alpha-3 code. Aggregates such as World, Europe, income groups, and historical states (USSR, Yugoslavia) have no country code and are excluded.",
+    "Keep the years 1990\u20132024. A full source mix exists for a stable set of countries across this window; earlier electricity data are sparse.",
+    "Do not impute primary energy, GDP, electricity, or source shares. Missing means the source did not publish the figure.",
+    "A source mix counts as published only when all nine source shares are present and sum to 100 within one percentage point.",
+    "Inside a published mix, a blank consumption cell is filled with zero because the share table is complete. Outside a published mix, consumption stays missing.",
+    "GDP per person is Maddison GDP (2011 international dollars) divided by population. Energy per person is filled from primary energy and population only when OWID's own per-person figure is blank; the two definitions match.",
+    "Income bands are project bins of that GDP per person (under $5,000, $5,000\u2013$15,000, $15,000\u2013$30,000, over $30,000). They are not World Bank income groups.",
+    "Regions follow UN M.49. The Americas are split into North America and Latin America. Antarctica and countries with no UN region are dropped.",
+    "Countries with neither primary energy nor electricity generation anywhere in the window are dropped.",
+    "The renewables gap is the renewable share of electricity minus the renewable share of primary energy, and it is stored only when both shares exist."
+  ]
+}

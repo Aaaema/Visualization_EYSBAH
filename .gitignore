@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.panel/
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
